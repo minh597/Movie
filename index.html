@@ -59,17 +59,18 @@ main{max-width:1680px;margin:0 auto;padding:26px 20px}
 #v,#ifr,#ifr iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
 #v{background:#000}#ifr:empty{display:none}
 #spin{position:absolute;top:50%;left:0;right:0;text-align:center;margin-top:-10px;color:#fff;pointer-events:none;text-shadow:0 1px 4px #000}
-#nx{display:none;position:absolute;right:16px;bottom:96px;background:var(--p);border:0;border-radius:8px;padding:12px 20px;font-weight:700;z-index:5}
-#ct{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 8px;background:linear-gradient(transparent,rgba(0,0,0,.85));z-index:6}
+#nx{display:none;position:absolute;right:12px;bottom:56px;background:var(--p);border:0;border-radius:6px;padding:6px 12px;font-size:12px;min-height:0;font-weight:700;z-index:5}
+#ct{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 6px;background:linear-gradient(transparent,rgba(0,0,0,.85));z-index:6}
 #pw.ih #ct{display:none}#pw.ifm #ct,#pw.ifm #nx{display:none}
 #pw.fsx{position:fixed;top:0;left:0;right:0;bottom:0;width:auto;height:auto;padding-top:0;z-index:2000}
 body.fsx header,body.fsx main,body.fsx footer,body.fsx #hero{display:none}
-#sk{height:8px;background:rgba(255,255,255,.3);border-radius:4px;cursor:pointer;margin-bottom:8px}
+#sk{height:5px;background:rgba(255,255,255,.3);border-radius:4px;cursor:pointer;margin-bottom:5px}
 #sb{display:block;height:100%;width:0;background:var(--p);border-radius:4px}
 .cr,.cg{display:flex;align-items:center}.cr{justify-content:space-between}
-#ct button{background:rgba(255,255,255,.14);border:0;border-radius:6px;padding:7px 11px;margin-left:6px;font-size:.85rem;font-weight:700}
+#ct button{background:rgba(255,255,255,.14);border:0;border-radius:5px;padding:4px 8px;margin-left:4px;font-size:11px;line-height:1.3;min-height:0;font-weight:700}
 #ct button:hover,#ct button:focus{background:var(--p)}
-#tm{font-size:.8rem;margin-left:8px}
+#tm{font-size:11px;margin-left:6px}
+#ct svg{width:18px;height:18px;fill:currentColor;display:block}
 .tb{padding:10px 14px;display:flex;flex-wrap:wrap}
 .tb button{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:9px 14px;font-weight:600;font-size:.85rem;margin:0 8px 6px 0}
 .tb button:hover{background:var(--p)}
@@ -250,11 +251,19 @@ function step(d){var n=EP+d;if(n>=0&&n<EPS.length)play(n,0)}
 function favBtn(){$("fv").textContent=CUR&&FAV[CUR.slug]?"♥ Đã thích":"♡ Yêu thích"}
 function toggleFav(slug){var it=M[slug]||CUR;if(!it)return;if(FAV[slug])delete FAV[slug];else FAV[slug]=slim(it);LS.set("na_fav",FAV);renderPersonal();favBtn()}
 var FSX=false,ihT;
+function sv(p,x){return'<svg viewBox="0 0 24 24">'+p+(x||"")+"</svg>"}
+var SP='<path d="M3 9v6h4l5 5V4L7 9z"/>',T='<text x="12" y="16" font-size="7" font-weight="700" text-anchor="middle" font-family="Arial,sans-serif">10</text>';
+var IC={play:sv('<path d="M8 5v14l11-7z"/>'),pause:sv('<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>'),
+ prev:sv('<path d="M6 6h2v12H6zM9.5 12 18 6v12z"/>'),next:sv('<path d="M16 6h2v12h-2zM6 18V6l8.5 6z"/>'),
+ b10:sv('<path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/>',T),f10:sv('<path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/>',T),
+ vol:sv(SP,'<path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2"/>'),
+ mute:sv(SP,'<path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2"/>'),
+ fs:sv('<path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/>')};
 function isFs(){var d=document;return FSX||!!(d.fullscreenElement||d.webkitFullscreenElement)}
 function exitFs(){var d=document;if(FSX){FSX=false;$("pw").classList.remove("fsx");document.body.classList.remove("fsx");return}
  var f=d.exitFullscreen||d.webkitExitFullscreen;if(f&&(d.fullscreenElement||d.webkitFullscreenElement))f.call(d)}
 function fmt(s){s=Math.floor(s||0);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=s%60;return(h?h+":"+(m<10?"0":""):"")+m+":"+(c<10?"0":"")+c}
-function ui(){var v=$("v"),d=v.duration;$("c-pl").textContent=v.paused?"▶":"II";if(!isFinite(d)||!d){$("tm").textContent=fmt(v.currentTime);return}$("sb").style.width=(v.currentTime/d*100)+"%";$("tm").textContent=fmt(v.currentTime)+" / "+fmt(d)}
+function ui(){var v=$("v"),d=v.duration;$("c-pl").innerHTML=v.paused?IC.play:IC.pause;if(!isFinite(d)||!d){$("tm").textContent=fmt(v.currentTime);return}$("sb").style.width=(v.currentTime/d*100)+"%";$("tm").textContent=fmt(v.currentTime)+" / "+fmt(d)}
 function showCt(){var p=$("pw");p.classList.remove("ih");ui();clearTimeout(ihT);ihT=setTimeout(function(){if(!$("v").paused){var a=document.activeElement;if(a&&a.id&&a.id.indexOf("c-")===0)p.focus();p.classList.add("ih")}},4500)}
 function fullscreen(){var e=$("pw");if(isFs())return exitFs();
  if(TV){FSX=true;e.classList.add("fsx");document.body.classList.add("fsx");showCt();return}
@@ -288,8 +297,9 @@ document.addEventListener("click",function(e){var t=e.target,f=t.closest&&t.clos
  if(t===$("mm"))closeModal();if(t===$("am"))closeAdmin()});
 $("lg").onclick=goHome;$("qb").onclick=search;$("ab").onclick=openAdmin;$("ax").onclick=closeAdmin;$("cl").onclick=closeModal;
 $("nx").onclick=function(){step(1)};$("c-pl").onclick=toggle;$("c-b").onclick=function(){seek(-10)};$("c-f").onclick=function(){seek(10)};$("c-nx").onclick=function(){step(1)};$("c-pv").onclick=function(){step(-1)};
-$("c-mu").onclick=function(){var v=$("v");v.muted=!v.muted;$("c-mu").textContent=v.muted?"Tắt":"Tiếng"};$("c-fs").onclick=fullscreen;
+$("c-mu").onclick=function(){var v=$("v");v.muted=!v.muted;$("c-mu").innerHTML=v.muted?IC.mute:IC.vol};$("c-fs").onclick=fullscreen;
 $("sk").onclick=function(e){e.stopPropagation();var r=this.getBoundingClientRect(),v=$("v");if(v.duration)v.currentTime=(e.clientX-r.left)/r.width*v.duration};
+[["c-pl","play","Phát/Dừng"],["c-pv","prev","Tập trước"],["c-b","b10","Lùi 10 giây"],["c-f","f10","Tiến 10 giây"],["c-nx","next","Tập sau"],["c-mu","vol","Tắt/Bật tiếng"],["c-fs","fs","Toàn màn hình"]].forEach(function(a){var b=$(a[0]);b.innerHTML=IC[a[1]];b.title=a[2];b.setAttribute("aria-label",a[2])});
 var pwe=$("pw");["mousemove","touchstart","keydown","focusin"].forEach(function(n){pwe.addEventListener(n,showCt)});
 pwe.addEventListener("click",function(e){if(e.target===$("v")||e.target===pwe){if(pwe.classList.contains("ih"))showCt();else toggle()}});
 $("fv").onclick=function(){toggleFav(CUR.slug)};
