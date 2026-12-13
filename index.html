@@ -260,13 +260,18 @@ var IC={play:sv('<path d="M8 5v14l11-7z"/>'),pause:sv('<path d="M6 5h4v14H6zM14 
  mute:sv(SP,'<path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2"/>'),
  fs:sv('<path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/>')};
 function isFs(){var d=document;return FSX||!!(d.fullscreenElement||d.webkitFullscreenElement)}
-function exitFs(){var d=document;if(FSX){FSX=false;$("pw").classList.remove("fsx");document.body.classList.remove("fsx");return}
- var f=d.exitFullscreen||d.webkitExitFullscreen;if(f&&(d.fullscreenElement||d.webkitFullscreenElement))f.call(d)}
+var FSR=false;
+function exitFs(){var d=document,real=d.fullscreenElement||d.webkitFullscreenElement;
+ if(FSX){FSX=false;$("pw").classList.remove("fsx");document.body.classList.remove("fsx")}
+ var f=d.exitFullscreen||d.webkitExitFullscreen;if(real&&f)try{var r=f.call(d);if(r&&r.catch)r.catch(function(){})}catch(x){}}
+function fsch(){var d=document,r=!!(d.fullscreenElement||d.webkitFullscreenElement);if(r)FSR=true;else if(FSR){FSR=false;if(FSX)exitFs()}}
+document.addEventListener("fullscreenchange",fsch);document.addEventListener("webkitfullscreenchange",fsch);
 function fmt(s){s=Math.floor(s||0);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=s%60;return(h?h+":"+(m<10?"0":""):"")+m+":"+(c<10?"0":"")+c}
 function ui(){var v=$("v"),d=v.duration;$("c-pl").innerHTML=v.paused?IC.play:IC.pause;if(!isFinite(d)||!d){$("tm").textContent=fmt(v.currentTime);return}$("sb").style.width=(v.currentTime/d*100)+"%";$("tm").textContent=fmt(v.currentTime)+" / "+fmt(d)}
 function showCt(){var p=$("pw");p.classList.remove("ih");ui();clearTimeout(ihT);ihT=setTimeout(function(){if(!$("v").paused){var a=document.activeElement;if(a&&a.id&&a.id.indexOf("c-")===0)p.focus();p.classList.add("ih")}},4500)}
 function fullscreen(){var e=$("pw");if(isFs())return exitFs();
- if(TV){FSX=true;e.classList.add("fsx");document.body.classList.add("fsx");showCt();return}
+ if(TV){FSX=true;e.classList.add("fsx");document.body.classList.add("fsx");showCt();
+  setTimeout(function(){var f=e.requestFullscreen||e.webkitRequestFullscreen;if(f)try{var r=f.call(e);if(r&&r.catch)r.catch(function(){})}catch(x){}},80);return}
  var f=e.requestFullscreen||e.webkitRequestFullscreen;if(f)f.call(e);else if($("v").webkitEnterFullscreen)$("v").webkitEnterFullscreen()}
 function seek(s){var v=$("v");v.currentTime=Math.max(0,Math.min(v.duration||1e9,v.currentTime+s))}
 function toggle(){var v=$("v");if(v.style.display==="none")return;if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()}
