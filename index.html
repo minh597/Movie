@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NghienAnime.com - Thế Giới Anime Vietsub Chuẩn Nhất</title>
-<link rel="icon" href="https://i.postimg.cc/F7WCC9kN/logo.png">
+<title>Bumdz - Xem phim online Vietsub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff3366'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3EB%3C/text%3E%3C/svg%3E">
 <style>
 :root{--p:#ff3366;--ph:#ff527b;--bg:#08090d;--cd:#11141d;--sf:#191d2b;--mu:#94a3b8;--bd:rgba(255,255,255,.1)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -71,6 +71,8 @@ body.fsx header,body.fsx main,body.fsx footer,body.fsx #hero{display:none}
 #ct button:hover,#ct button:focus{background:var(--p)}
 #tm{font-size:11px;margin-left:6px}
 #ct svg{width:18px;height:18px;fill:currentColor;display:block}
+#rel{padding:0 14px 8px}#rel:empty{display:none}.rt{font-size:.8rem;color:var(--mu);margin-bottom:6px}
+.rl{background:var(--sf);border:1px solid var(--bd);border-radius:6px;padding:6px 10px;font-size:.78rem;margin:0 6px 6px 0}.rl.on,.rl:hover{background:var(--p);border-color:var(--p)}
 .tb{padding:10px 14px;display:flex;flex-wrap:wrap}
 .tb button{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:9px 14px;font-weight:600;font-size:.85rem;margin:0 8px 6px 0}
 .tb button:hover{background:var(--p)}
@@ -88,15 +90,21 @@ body.fsx header,body.fsx main,body.fsx footer,body.fsx #hero{display:none}
 .ai{display:flex;align-items:center;justify-content:space-between;background:var(--sf);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:.85rem}
 .x{position:absolute;top:10px;right:14px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.6);border:0;font-size:1.3rem;z-index:20}
 footer{text-align:center;padding:24px;color:var(--mu);font-size:.8rem;border-top:1px solid var(--bd)}
+.cs.em,.cs.th{display:none}
+#tabs{display:flex;overflow-x:auto;white-space:nowrap;margin-bottom:18px;padding:2px}#tabs .b{margin:0 8px 0 0;flex:0 0 auto}
+#home.gm .hs,.tv #home.gm .hs{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-columns:auto;overflow:visible}
 .tv .hs{grid-auto-columns:210px;grid-gap:20px}.tv button{min-height:44px}.tv main{padding:26px 4vw}
 @media(max-width:900px){#hTh,nav{display:none}.hr input{width:130px}#hT{font-size:1.5rem}#hero{min-height:320px}.hs{grid-auto-columns:130px}#gS{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.mb{margin:0;border-radius:0;min-height:100%}.r2{grid-template-columns:1fr}}
 </style>
+<meta name="description" content="Bumdz - Xem phim online Vietsub: phim lẻ, phim bộ, hoạt hình, TV Show.">
+<meta name="theme-color" content="#08090d">
+<link rel="preconnect" href="https://phimapi.com">
+<link rel="preconnect" href="https://phimimg.com">
 </head>
 <body>
-<div id="pre">Nghien<span style="color:var(--p)">Anime</span>...</div>
+<div id="pre">Bum<span style="color:var(--p)">dz</span>...</div>
 <header>
- <div class="hr"><a class="lg" id="lg" tabindex="0"><img src="https://i.postimg.cc/F7WCC9kN/logo.png" alt="">Nghien<b>Anime</b></a>
- <nav><a href="#s-hoathinh">Hoạt Hình</a><a href="#s-phimbo">Phim Bộ</a><a href="#s-phimle">Phim Lẻ</a><a href="#s-tv">TV Show</a></nav></div>
+ <div class="hr"><a class="lg" id="lg" tabindex="0">Bum<b>dz</b></a></div>
  <div class="hr"><input id="q" placeholder="Tìm kiếm..." enterkeyhint="search"><button class="b" id="qb">Tìm</button><button class="b" id="ab">Admin</button></div>
 </header>
 <section id="hero"><div class="hc"><div class="hi">
@@ -106,13 +114,15 @@ footer{text-align:center;padding:24px;color:var(--mu);font-size:.8rem;border-top
 <main>
  <section class="sec" id="sS" style="display:none"><h2 id="sT"></h2><div id="gS"></div></section>
  <div id="home">
-  <section class="sec" id="s-hist" style="display:none"><h2>Đang xem</h2><div class="hs" id="gHist"></div></section>
-  <section class="sec" id="s-fav" style="display:none"><h2>Yêu thích</h2><div class="hs" id="gFav"></div></section>
-  <section class="sec"><h2>Phim mới cập nhật</h2><div class="hs" id="gNew"></div></section>
-  <section class="sec" id="s-hoathinh"><h2>Anime hoạt hình</h2><div class="hs" id="gHH"></div></section>
-  <section class="sec" id="s-phimbo"><h2>Anime dài tập</h2><div class="hs" id="gBo"></div></section>
-  <section class="sec" id="s-phimle"><h2>Anime chiếu rạp</h2><div class="hs" id="gLe"></div></section>
-  <section class="sec" id="s-tv"><h2>TV Shows</h2><div class="hs" id="gTV"></div></section>
+  <div id="tabs"><button class="b on" data-t="all">Tất cả</button><button class="b" data-t="s-phimle">Phim lẻ</button><button class="b" data-t="s-rap">Chiếu rạp</button><button class="b" data-t="s-phimbo">Phim bộ</button><button class="b" data-t="s-hoathinh">Hoạt hình</button><button class="b" data-t="s-tv">TV Show</button><button class="b" data-t="s-new">Mới cập nhật</button></div>
+  <section class="sec cs em" id="s-hist"><h2>Đang xem</h2><div class="hs" id="gHist"></div></section>
+  <section class="sec cs em" id="s-fav"><h2>Yêu thích</h2><div class="hs" id="gFav"></div></section>
+  <section class="sec cs em" id="s-new"><h2>Mới cập nhật</h2><div class="hs" id="gNew"></div></section>
+  <section class="sec cs em" id="s-phimle"><h2>Phim lẻ</h2><div class="hs" id="gLe"></div></section>
+  <section class="sec cs em" id="s-rap"><h2>Chiếu rạp</h2><div class="hs" id="gRap"></div></section>
+  <section class="sec cs em" id="s-phimbo"><h2>Phim bộ</h2><div class="hs" id="gBo"></div></section>
+  <section class="sec cs em" id="s-hoathinh"><h2>Hoạt hình</h2><div class="hs" id="gHH"></div></section>
+  <section class="sec cs em" id="s-tv"><h2>TV Shows</h2><div class="hs" id="gTV"></div></section>
  </div>
 </main>
 
@@ -122,6 +132,7 @@ footer{text-align:center;padding:24px;color:var(--mu);font-size:.8rem;border-top
   <div class="cg"><button id="c-pv">◀ Tập</button><button id="c-b">-10s</button><button id="c-f">+10s</button><button id="c-nx">Tập ▶</button><button id="c-mu">Tiếng</button><button id="c-fs">Full</button></div></div></div></div>
  <div class="tb"><button id="fv">♡ Yêu thích</button><button id="cl">✕ Đóng</button></div>
  <div class="mi"><img id="mP" alt=""><div><h2 id="mT"></h2><p id="mS"></p><p id="mD"></p></div></div>
+ <div id="rel"></div>
  <div id="eps"></div>
 </div></div>
 
@@ -136,7 +147,7 @@ footer{text-align:center;padding:24px;color:var(--mu);font-size:.8rem;border-top
    <label>Banner (link) *</label><input id="f-banner_url" type="url" required><label>Poster (link) *</label><input id="f-poster_url" type="url" required>
    <label>Link M3U8 / Embed *</label><input id="f-embed_url" type="url" required>
    <div class="r2"><div><label>Chất lượng</label><select id="f-quality"><option>FHD</option><option>HD</option><option>CAM</option></select></div>
-   <div><label>Thể loại</label><select id="f-customCategory"><option>Phim Hoạt Hình</option><option>Phim Bộ</option><option>Phim lẻ</option><option>TV Show</option></select></div></div>
+   <div><label>Thể loại</label><select id="f-customCategory"><option>Phim Hoạt Hình</option><option>Phim Bộ</option><option>Phim lẻ</option><option>Chiếu rạp</option><option>TV Show</option></select></div></div>
    <div class="r2"><div><label>Năm</label><input id="f-year" value="2026"></div><div><label>Tập hiện tại</label><input id="f-episode_current" placeholder="Full"></div></div>
    <div class="r2"><div><label>IMDb</label><input id="f-imdb" placeholder="9.0"></div><div><label><input type="checkbox" id="f-featured"> Ghim banner</label></div></div>
    <label>Mô tả</label><textarea id="f-content" rows="2"></textarea>
@@ -144,7 +155,7 @@ footer{text-align:center;padding:24px;color:var(--mu);font-size:.8rem;border-top
   <h3 style="margin-top:18px">Quản lý (<span id="cn">0</span>)</h3><div id="al"></div>
  </div></div></div>
 
-<footer>&copy; 2026 <b>NghienAnime.com</b> · <a href="https://discord.gg/5TXzh5QWbK" target="_blank" style="color:var(--ph)">Discord</a></footer>
+<footer>&copy; 2026 <b>Bumdz</b><br>Nguồn phim: <a href="https://phimapi.com" target="_blank" rel="noopener" style="color:var(--ph)">PhimAPI (phimapi.com)</a></footer>
 
 <script>
 var API="https://phimapi.com",IMG="https://phimimg.com",FB="https://nghienanime-6ef78-default-rtdb.asia-southeast1.firebasedatabase.app";
@@ -171,33 +182,50 @@ function epLabel(n){n=String(n);return/^\d+$/.test(n)?"Tập "+n:n}
 // ---------- Cards ----------
 function card(it,h){M[it.slug]=it;var p=img(it.thumb_url||it.poster_url),f=FAV[it.slug];
  return'<div class="card" tabindex="0" data-s="'+esc(it.slug)+'"><div class="pb"><img src="'+esc(p)+'" alt="" loading="lazy"><b class="bl">'+esc(it.quality||"FHD")+'</b><b class="br">'+esc(h?epLabel(h.en):(it.episode_current||"Full"))+'</b><button class="fav'+(f?" on":"")+'" tabindex="-1">♥</button>'+(h&&h.d?'<i class="pg" style="width:'+Math.min(100,h.t/h.d*100)+'%"></i>':"")+'</div><div class="cb"><div class="ct">'+esc(it.name)+'</div><div class="cs">'+esc(it.origin_name||it.year||"2026")+"</div></div></div>"}
-var SEC={gNew:["/danh-sach/phim-moi-cap-nhat?page=1",""],gHH:["/v1/api/danh-sach/hoat-hinh?limit=12","Phim Hoạt Hình"],gBo:["/v1/api/danh-sach/phim-bo?limit=12","Phim Bộ"],gLe:["/v1/api/danh-sach/phim-le?limit=12","Phim lẻ"],gTV:["/v1/api/danh-sach/tv-shows?limit=12","TV Show"]};
+var SEC={gNew:["/danh-sach/phim-moi-cap-nhat?page=1",""],gLe:["/v1/api/danh-sach/phim-le?limit=48","Phim lẻ"],gRap:[null,"Chiếu rạp"],gBo:["/v1/api/danh-sach/phim-bo?limit=12","Phim Bộ"],gHH:["/v1/api/danh-sach/hoat-hinh?limit=12","Phim Hoạt Hình"],gTV:["/v1/api/danh-sach/tv-shows?limit=12","TV Show"]};
 function renderSec(id){var cat=SEC[id][1],c=custom.filter(function(m){return!cat||m.customCategory===cat});
  c=c.filter(function(m){return m.featured}).concat(c.filter(function(m){return!m.featured}));
- var items=c.concat((DATA[id]||[]).slice(0,12));$(id).innerHTML=items.map(function(i){return card(i)}).join("");
- if(id==="gNew"){hero=items.slice(0,5);renderHero()}}
+ var n=$("home").className==="gm"?48:12,items=c.concat((DATA[id]||[]).slice(0,n));$(id).innerHTML=items.map(function(i){return card(i)}).join("");
+ $(id).parentNode.classList[items.length?"remove":"add"]("em")}
 function renderPersonal(){var hs=Object.keys(HIST).map(function(k){return HIST[k]}).sort(function(a,b){return b.ts-a.ts}).slice(0,12);
- $("s-hist").style.display=hs.length?"block":"none";$("gHist").innerHTML=hs.map(function(h){return card(h.it,h)}).join("");
- var fs=Object.keys(FAV).map(function(k){return FAV[k]});$("s-fav").style.display=fs.length?"block":"none";$("gFav").innerHTML=fs.map(function(i){return card(i)}).join("")}
+ $("s-hist").classList[hs.length?"remove":"add"]("em");$("gHist").innerHTML=hs.map(function(h){return card(h.it,h)}).join("");
+ var fs=Object.keys(FAV).map(function(k){return FAV[k]});$("s-fav").classList[fs.length?"remove":"add"]("em");$("gFav").innerHTML=fs.map(function(i){return card(i)}).join("")}
+function tab(t){var bs=document.querySelectorAll("#tabs button"),cs=document.querySelectorAll(".cs"),i;
+ for(i=0;i<bs.length;i++)bs[i].className="b"+(bs[i].getAttribute("data-t")===t?" on":"");
+ for(i=0;i<cs.length;i++)cs[i].classList[t==="all"||cs[i].id===t?"remove":"add"]("th");
+ $("home").className=t==="all"?"":"gm";Object.keys(SEC).forEach(renderSec);renderPersonal()}
 function hidePre(){var p=$("pre");if(p)p.style.display="none"}
-function loadAll(){Object.keys(SEC).forEach(function(id){cfetch(API+SEC[id][0],600000,function(d){DATA[id]=d.items||(d.data&&d.data.items)||[];renderSec(id);hidePre()})})}
+function loadAll(){Object.keys(SEC).forEach(function(id){var u=SEC[id][0];if(!u)return;cfetch(API+u,600000,function(d){var it=d.items||(d.data&&d.data.items)||[];DATA[id]=it;
+ if(id==="gLe"){DATA.gRap=it.filter(function(x){return x.chieurap});renderSec("gRap")}
+ renderSec(id);sched();hidePre()})})}
 function loadCustom(){custom=LS.get("na_custom",[]);
- jf(FB+"/custom_movies.json",8000).then(function(d){custom=d?Object.keys(d).map(function(k){var o=d[k];o.firebaseKey=k;return o}).reverse():[];LS.set("na_custom",custom)}).catch(function(){}).then(function(){Object.keys(SEC).forEach(renderSec);renderAdminList()})}
+ jf(FB+"/custom_movies.json",8000).then(function(d){custom=d?Object.keys(d).map(function(k){var o=d[k];o.firebaseKey=k;return o}).reverse():[];LS.set("na_custom",custom)}).catch(function(){}).then(function(){Object.keys(SEC).forEach(renderSec);sched();renderAdminList()})}
 
 // ---------- Hero ----------
 function renderHero(){$("hTh").innerHTML=hero.map(function(m,i){return'<div class="th'+(i?"":" on")+'" tabindex="0" data-i="'+i+'"><img src="'+esc(img(m.banner_url||m.poster_url||m.thumb_url))+'" alt=""></div>'}).join("");setHero(0)}
+var SEED=Math.floor(Math.random()*6),heroUser=false,ht,HI=0,TL={single:"Phim lẻ",series:"Phim bộ",hoathinh:"Hoạt hình",tvshows:"TV Show"};
+function sched(){if(heroUser)return;clearTimeout(ht);ht=setTimeout(buildHero,500)}
+function buildHero(){var out=[],seen={};function add(x){if(x&&!seen[x.slug]&&(x.poster_url||x.banner_url||x.thumb_url)){seen[x.slug]=1;M[x.slug]=M[x.slug]||x;out.push(x)}}
+ custom.filter(function(m){return m.featured}).slice(0,2).forEach(add);
+ var ks=["gLe","gRap","gBo","gHH","gTV","gNew"];
+ for(var r=0;r<3&&out.length<6;r++)for(var j=0;j<ks.length&&out.length<6;j++)add((DATA[ks[(j+SEED)%ks.length]]||[])[r+SEED%3]);
+ if(out.length){hero=out;renderHero()}}
 function setHero(i){var m=hero[i];if(!m)return;var ts=document.querySelectorAll(".th");for(var k=0;k<ts.length;k++)ts[k].className="th"+(k===i?" on":"");
  $("hero").style.backgroundImage="url('"+img(m.banner_url||m.poster_url||m.thumb_url).replace(/'/g,"%27")+"')";
- $("hT").textContent=m.name;$("hY").textContent=m.year||"2026";$("hI").textContent="IMDb "+(m.imdb||"9.0");$("hE").textContent=m.episode_current||"Tập mới";
- $("hD").textContent=strip(m.content)||"Xem anime Vietsub Full HD, cập nhật nhanh.";$("hP").onclick=function(){openMovie(m.slug)}}
-
+ var iv=m.imdb&&typeof m.imdb==="object"?m.imdb.vote_average:m.imdb,tv=m.tmdb&&m.tmdb.vote_average,sc=+iv||+tv||0,lb=m.chieurap?"Chiếu rạp":(TL[m.type]||m.customCategory||"");
+ $("hT").textContent=m.name;$("hY").textContent=(m.year||"")+(lb?(m.year?" · ":"")+lb:"");
+ $("hI").textContent=(+iv?"IMDb ":"TMDB ")+sc.toFixed(1);$("hI").style.display=sc?"":"none";
+ $("hE").textContent=m.episode_current||"";$("hE").style.display=m.episode_current?"":"none";
+ var cats=(m.category||[]).map(function(c){return c.name}).join(" · ");
+ $("hD").textContent=strip(m.content)||[cats,m.time].filter(Boolean).join(" • ")||"Xem ngay trên Bumdz.";
+ HI=i;$("hP").onclick=function(){openMovie(m.slug)}}
 // ---------- Search ----------
-function search(){var q=$("q").value.trim();if(!q)return;$("hero").style.display="none";$("home").style.display="none";$("sS").style.display="block";
+function search(){var q=$("q").value.trim();if(!q)return;COLB=null;if(location.hash)history.replaceState(null,"",location.pathname+location.search);$("hero").style.display="none";$("home").style.display="none";$("sS").style.display="block";
  $("sT").textContent='Kết quả: "'+q+'"';$("gS").innerHTML='<p style="color:var(--mu)">Đang tìm...</p>';window.scrollTo(0,0);
  var lq=q.toLowerCase(),cm=custom.filter(function(m){return m.name.toLowerCase().indexOf(lq)>-1||(m.origin_name||"").toLowerCase().indexOf(lq)>-1});
  cfetch(API+"/v1/api/tim-kiem?keyword="+encodeURIComponent(q)+"&limit=24",300000,function(d){var all=cm.concat((d.data&&d.data.items)||[]);
   $("gS").innerHTML=all.length?all.map(function(i){return card(i)}).join(""):'<p style="color:var(--mu)">Không tìm thấy.</p>'}).then(function(ok){if(!ok)$("gS").innerHTML='<p style="color:var(--p)">Lỗi tìm kiếm.</p>'})}
-function goHome(){$("sS").style.display="none";$("hero").style.display="flex";$("home").style.display="block";$("q").value="";window.scrollTo(0,0)}
+function goHome(){COLB=null;if(location.hash)history.replaceState(null,"",location.pathname+location.search);$("sS").style.display="none";$("hero").style.display="flex";$("home").style.display="block";$("q").value="";window.scrollTo(0,0)}
 
 // ---------- Player ----------
 function needHls(cb){if(window.Hls)return cb();var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js";s.onload=cb;s.onerror=cb;document.head.appendChild(s)}
@@ -240,9 +268,27 @@ function setup(movie,eps,first){var sv=eps&&eps[0]&&eps[0].server_data||[];
  if(!first){if(sv.length!==EPS.length){EPS=sv;drawEps()}return}
  CUR=Object.assign({},M[CUR.slug]||{},movie,{slug:CUR.slug});EPS=sv;
  $("mT").textContent=CUR.name||"";$("mS").textContent=(CUR.origin_name||"")+" ("+(CUR.year||"2026")+")";$("mD").textContent=strip(CUR.content)||"Nội dung đang cập nhật.";$("mP").src=img(CUR.poster_url||CUR.thumb_url);
- favBtn();var h=HIST[CUR.slug],s=h&&h.ep<EPS.length?h.ep:0,t=h&&h.ep===s&&h.t>10&&(!h.d||h.t<h.d-30)?h.t:0;EP=s;drawEps();
+ favBtn();if(!CUR.isCustom)loadRel(CUR,CUR.slug);var h=HIST[CUR.slug],s=h&&h.ep<EPS.length?h.ep:0,t=h&&h.ep===s&&h.t>10&&(!h.d||h.t<h.d-30)?h.t:0;EP=s;drawEps();
  if(EPS.length){play(s,t);$("pw").focus()}else spin("Chưa có tập phim.")}
-function openMovie(slug){var it=M[slug]||{slug:slug,name:""};CUR=it;$("mm").style.display="block";document.body.style.overflow="hidden";$("mm").scrollTop=0;
+function nrm(s){return String(s||"").toLowerCase().replace(/[^a-z0-9\u00c0-\u1ef9]+/g," ").trim()}
+function baseOf(s){s=String(s||"").toLowerCase().split(/[:\-–(]/)[0];return nrm(s.replace(/\b(season|part|phần|mùa|the movie|movie|\d+(st|nd|rd|th))\b.*$/,"")).replace(/\s+\d+$/,"")}
+var RELS={},COLB=null;
+function relPick(items,b,tid,m){var out=items.filter(function(x){var t=x.tmdb&&x.tmdb.id;if(tid&&t===tid)return true;return[x.origin_name,x.name].some(function(z){var n=nrm(z);return n===b||n.indexOf(b+" ")===0})});
+ if(m&&!out.some(function(x){return x.slug===m.slug}))out.push(m);
+ return out.sort(function(a,c){var p=a.tmdb&&a.tmdb.season||0,q=c.tmdb&&c.tmdb.season||0;return p-q||(a.year||0)-(c.year||0)})}
+function loadRel(m,slug){var b=baseOf(m.origin_name||m.name),tid=m.tmdb&&m.tmdb.id;if(b.length<3)return;
+ cfetch(API+"/v1/api/tim-kiem?keyword="+encodeURIComponent(b)+"&limit=30",3600000,function(d){if(!CUR||CUR.slug!==slug)return;
+  var out=relPick((d.data&&d.data.items)||[],b,tid,m);if(out.length<2){$("rel").innerHTML="";return}
+  RELS[b]=out;$("rel").innerHTML='<button class="rl" data-b="'+esc(b)+'">Cùng bộ: '+out.length+' phần · Xem tất cả ›</button>'})}
+function showCol(b,push){if($("mm").style.display==="block")closeModal();COLB=b;
+ $("hero").style.display="none";$("home").style.display="none";$("sS").style.display="block";$("sT").textContent="Bộ: "+b;window.scrollTo(0,0);
+ if(push!==false)location.hash="bo-"+encodeURIComponent(b);
+ function draw(o){$("gS").innerHTML=o.length?o.map(function(i){M[i.slug]=i;return card(i)}).join(""):'<p style="color:var(--mu)">Không có phim.</p>'}
+ if(RELS[b])return draw(RELS[b]);$("gS").innerHTML='<p style="color:var(--mu)">Đang tải...</p>';
+ cfetch(API+"/v1/api/tim-kiem?keyword="+encodeURIComponent(b)+"&limit=30",3600000,function(d){draw(relPick((d.data&&d.data.items)||[],b,null,null))})}
+function route(){var h=location.hash;if(h.indexOf("#bo-")===0){var b=decodeURIComponent(h.slice(4));if(b!==COLB)showCol(b,false)}
+ else if(COLB){COLB=null;$("sS").style.display="none";$("hero").style.display="flex";$("home").style.display="block"}}
+function openMovie(slug){if($("mm").style.display==="block")saveHist(true,$("v").currentTime||0);$("rel").innerHTML="";var it=M[slug]||{slug:slug,name:""};CUR=it;$("mm").style.display="block";document.body.style.overflow="hidden";$("mm").scrollTop=0;
  $("mT").textContent=it.name||"";$("mS").textContent="";$("mD").textContent="";$("mP").src=img(it.poster_url||it.thumb_url);$("eps").innerHTML='<span style="color:var(--mu)">Đang tải...</span>';spin("Đang tải...");$("v").style.display="block";EPS=[];favBtn();
  if(it.isCustom){setup(it,[{server_data:[{name:it.episode_current||"Full",link_embed:it.embed_url,link_m3u8:/\.m3u8/.test(it.embed_url)?it.embed_url:""}]}],true);return}
  var first=true;cfetch(API+"/phim/"+slug,1800000,function(d){if(CUR.slug!==slug||!d.movie)return;setup(d.movie,d.episodes||[],first);first=false}).then(function(ok){if(first&&CUR&&CUR.slug===slug){spin("Không tải được phim, kiểm tra mạng.");$("eps").innerHTML=""}})}
@@ -297,7 +343,7 @@ function renderAdminList(){$("cn").textContent=custom.length;var l=$("al");if(!l
 document.addEventListener("error",function(e){if(e.target.tagName==="IMG")e.target.style.visibility="hidden"},true);
 document.addEventListener("click",function(e){var t=e.target,f=t.closest&&t.closest(".fav"),c=t.closest&&t.closest(".card"),th=t.closest&&t.closest(".th"),ep=t.closest&&t.closest(".ep"),d=t.getAttribute&&t.getAttribute("data-d");
  if(f&&c){e.stopPropagation();toggleFav(c.dataset.s);f.className="fav"+(FAV[c.dataset.s]?" on":"");return}
- if(c)return openMovie(c.dataset.s);if(th)return setHero(+th.dataset.i);if(ep)return play(+ep.dataset.i,0);
+ var tt=t.closest&&t.closest("#tabs button");if(tt)return tab(tt.getAttribute("data-t"));var rl=t.closest&&t.closest(".rl");if(rl)return showCol(rl.dataset.b);if(c)return openMovie(c.dataset.s);if(th){heroUser=true;return setHero(+th.dataset.i)}if(ep)return play(+ep.dataset.i,0);
  if(d!==null&&d!==undefined&&d!==""){var m=custom[+d];if(m&&confirm('Xóa "'+m.name+'"?'))fetch(FB+"/custom_movies/"+m.firebaseKey+".json",{method:"DELETE"}).then(loadCustom)}
  if(t===$("mm"))closeModal();if(t===$("am"))closeAdmin()});
 $("lg").onclick=goHome;$("qb").onclick=search;$("ab").onclick=openAdmin;$("ax").onclick=closeAdmin;$("cl").onclick=closeModal;
@@ -332,7 +378,88 @@ document.addEventListener("keydown",function(e){var k=e.keyCode,a=document.activ
  if(TV&&k>=37&&k<=40&&!(typing&&(k===37||k===39))){e.preventDefault();nav(k)}});
 document.addEventListener("DOMContentLoaded",function(){});
 if(adminOn())$("ab").className="b on";
-renderPersonal();loadAll();loadCustom();track();setTimeout(hidePre,2500);
+setInterval(function(){if(TV||document.hidden||hero.length<2||$("mm").style.display==="block"||$("hero").style.display==="none")return;setHero((HI+1)%hero.length)},8000);window.addEventListener("hashchange",route);route();renderPersonal();loadAll();loadCustom();track();setTimeout(hidePre,2500);
+</script>
+<!-- ===== Bumdz bản vá: dán toàn bộ vào ngay TRƯỚC </body> ===== -->
+<style>
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.card:hover{transform:none}}
+.ms.em,.ms.off{display:none}
+#hTh{overflow-x:auto;padding-bottom:6px}
+.hr input{min-width:0}
+#sug{padding:0 14px 16px}#sug:empty{display:none}
+#sug h3{font-size:1rem;margin-bottom:10px}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));grid-gap:10px}
+@media(max-width:600px){header{padding:8px 10px}.lg{margin-right:8px}.hr input{width:100%}#home.gm .hs{grid-template-columns:repeat(auto-fill,minmax(105px,1fr))}}
+</style>
+<script>
+window.addEventListener("load",function(){
+if(typeof SEC==="undefined"){console.error("Bumdz: khong thay script goc");return}
+// 1. Sửa lỗi trùng class "cs" (tiêu đề mục bị mờ, bấm tab xong banner phá bố cục)
+[].forEach.call(document.querySelectorAll("section.cs"),function(s){s.classList.remove("cs");s.classList.add("ms")});
+window.tab=function(t){
+ [].forEach.call(document.querySelectorAll("#tabs button"),function(b){b.className="b"+(b.getAttribute("data-t")===t?" on":"")});
+ [].forEach.call(document.querySelectorAll(".ms"),function(s){s.classList[t==="all"||s.id===t?"remove":"add"]("off")});
+ $("home").className=t==="all"?"":"gm";Object.keys(SEC).forEach(renderSec);renderPersonal()};
+
+// 2. Nhiều phim hơn
+SEC.gLe[0]="/v1/api/danh-sach/phim-le?limit=64";
+["gBo","gHH","gTV"].forEach(function(id){SEC[id][0]=SEC[id][0].replace("limit=12","limit=48")});
+window.renderSec=function(id){var cat=SEC[id][1],c=custom.filter(function(m){return!cat||m.customCategory===cat});
+ c.sort(function(a,b){return!!b.featured-!!a.featured});
+ var items=c.concat((DATA[id]||[]).slice(0,$("home").className==="gm"?64:24));
+ $(id).innerHTML=items.map(function(i){return card(i)}).join("");
+ $(id).parentNode.classList[items.length?"remove":"add"]("em")};
+window.buildHero=function(){var out=[],seen={},ks=["gLe","gRap","gBo","gHH","gTV","gNew"];
+ function add(x){if(x&&out.length<10&&!seen[x.slug]&&(x.poster_url||x.banner_url||x.thumb_url)){seen[x.slug]=1;M[x.slug]=M[x.slug]||x;out.push(x)}}
+ custom.filter(function(m){return m.featured}).slice(0,3).forEach(add);
+ for(var r=0;r<4;r++)ks.forEach(function(k,j){add((DATA[ks[(j+SEED)%6]]||[])[r+SEED%3])});
+ if(out.length){hero=out;renderHero()}};
+
+// 3. Mục "Gợi ý cho bạn" theo thể loại đã xem / đã thích
+var oldSlim=slim;
+window.slim=function(it){var o=oldSlim(it);if(o!==it){o.category=it.category;o.type=it.type}return o};
+var sec=document.createElement("section");sec.className="sec ms em";sec.id="s-sug";
+sec.innerHTML='<h2>Gợi ý cho bạn</h2><div class="hs" id="gSug"></div>';
+$("home").insertBefore(sec,$("s-new"));
+function byGenre(slug,cb){cfetch(API+"/v1/api/the-loai/"+encodeURIComponent(slug)+"?limit=24",3600000,function(d){cb((d.data&&d.data.items)||[])})}
+function seenIt(x){return HIST[x.slug]||FAV[x.slug]}
+function fill(list){sec.classList[list.length?"remove":"add"]("em");$("gSug").innerHTML=list.map(function(i){return card(i)}).join("")}
+function mix(){var out=[];for(var r=2;r<8;r++)["gLe","gBo","gHH","gTV"].forEach(function(k){var x=(DATA[k]||[])[r+SEED];if(x&&!seenIt(x))out.push(x)});return out}
+function suggest(){var n={};[].concat(Object.keys(HIST).map(function(k){return HIST[k].it}),Object.keys(FAV).map(function(k){return FAV[k]}))
+ .forEach(function(it){(it.category||[]).forEach(function(c){if(c.slug)n[c.slug]=(n[c.slug]||0)+1})});
+ var top=Object.keys(n).sort(function(a,b){return n[b]-n[a]})[0];
+ if(top)byGenre(top,function(l){fill(l.filter(function(x){return!seenIt(x)}))});else fill(mix())}
+var oldPersonal=renderPersonal;window.renderPersonal=function(){oldPersonal();suggest()};
+var oldRender=window.renderSec,mt;window.renderSec=function(id){oldRender(id);clearTimeout(mt);mt=setTimeout(suggest,400)};
+
+// 4. "Có thể bạn thích" ngay dưới trình phát
+var box=document.createElement("div");box.id="sug";$("eps").parentNode.appendChild(box);
+var oldOpen=openMovie;window.openMovie=function(s){if($("mm").style.display==="block"){saveHist(true,$("v").currentTime||0);EPS=[];stop()}box.innerHTML="";oldOpen(s)};
+var oldSetup=setup;window.setup=function(m,e,first){oldSetup(m,e,first);if(!first)return;
+ var slug=CUR.slug,g=(CUR.category||[])[0];
+ function show(l){if(!CUR||CUR.slug!==slug)return;l=l.filter(function(x){return x.slug!==slug}).slice(0,12);
+  box.innerHTML=l.length?'<h3>Có thể bạn thích</h3><div class="sg">'+l.map(function(i){return card(i)}).join("")+"</div>":""}
+ if(g&&g.slug)byGenre(g.slug,show);else show(mix())};
+
+// 5. Chặn link nhúng lạ (javascript:, data:)
+var oldFb=fb;window.fb=function(e,msg){if(e&&e.link_embed&&!/^https?:\/\//i.test(e.link_embed))e={};oldFb(e,msg)};
+// 6. Không ghi đè vị trí đang xem bằng 0 khi video chưa tải xong
+var oldSave=saveHist;window.saveHist=function(force,t){var h=CUR&&HIST[CUR.slug];if(force&&!t&&h&&h.ep===EP&&h.t>0&&$("v").readyState<1)return;oldSave(force,t)};
+// 7. Nút Back của điện thoại đóng trình phát thay vì thoát web
+var open2=openMovie;window.openMovie=function(s){if(!(history.state&&history.state.m))history.pushState({m:1},"");open2(s)};
+window.addEventListener("popstate",function(){if($("mm").style.display==="block")closeModal()});
+// 8. Tìm kiếm: kết quả cũ không đè kết quả mới
+var sn=0;window.search=function(){var q=$("q").value.trim();if(!q)return;var n=++sn,lq=q.toLowerCase();COLB=null;
+ if(location.hash)history.replaceState(null,"",location.pathname+location.search);
+ $("hero").style.display="none";$("home").style.display="none";$("sS").style.display="block";$("sT").textContent='Kết quả: "'+q+'"';
+ $("gS").innerHTML="<p>Đang tìm...</p>";scrollTo(0,0);
+ var mine=custom.filter(function(m){return(String(m.name||"")+" "+(m.origin_name||"")).toLowerCase().indexOf(lq)>-1});
+ cfetch(API+"/v1/api/tim-kiem?keyword="+encodeURIComponent(q)+"&limit=48",300000,function(d){if(n!==sn)return;var all=mine.concat((d.data&&d.data.items)||[]);
+  $("gS").innerHTML=all.length?all.map(function(i){return card(i)}).join(""):"<p>Không tìm thấy. Thử tên gốc hoặc từ ngắn hơn.</p>"})
+ .then(function(ok){if(!ok&&n===sn)$("gS").innerHTML="<p>Lỗi mạng, bấm Tìm để thử lại.</p>"})};
+$("qb").onclick=search;
+loadAll();renderPersonal();
+});
 </script>
 </body>
 </html>
